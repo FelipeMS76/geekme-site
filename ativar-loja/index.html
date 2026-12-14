@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ativar minha loja — GeekMe</title>
+<meta name="description" content="Ative o perfil da sua loja no GeekMe.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .activate-wrap{max-width:480px;margin:0 auto;padding:70px 24px;text-align:center;}
+  .activate-wrap img.logo{height:72px;width:auto;margin-bottom:24px;}
+  .activate-wrap h1{font-size:26px;margin:0 0 12px;}
+  .activate-wrap p{font-size:15.5px;color:var(--muted);margin:0 0 28px;}
+  .activate-wrap .btn{width:100%;padding:16px;font-size:16px;margin-bottom:14px;}
+  .activate-wrap .fallback{margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.1);}
+  .activate-wrap .fallback p{font-size:14px;margin-bottom:16px;}
+  .activate-wrap .error-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:22px;margin-bottom:10px;}
+</style>
+</head>
+<body class="legal">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="brand">
+      <img src="../assets/logo.png" alt="GeekMe">
+    </a>
+  </div>
+</header>
+
+<section>
+  <div class="activate-wrap">
+    <img class="logo" src="../assets/logo.png" alt="GeekMe">
+
+    <div id="withToken" style="display:none">
+      <h1>Ativar sua loja no GeekMe</h1>
+      <p>Se o app já estiver instalado, ele deve abrir sozinho em instantes. Se não abrir, toque no botão abaixo.</p>
+      <a id="openAppBtn" class="btn btn-primary" href="#">Abrir no app GeekMe</a>
+
+      <div class="fallback">
+        <p>Ainda não tem o app instalado?</p>
+        <a id="playStoreBtn" class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.felipems.geekmeapp" target="_blank" rel="noopener">Baixar na Google Play</a>
+        <p style="margin-top:14px;font-size:13px;">Depois de instalar, toque de novo no link que você recebeu por e-mail pra ativar o perfil da sua loja.</p>
+      </div>
+    </div>
+
+    <div id="withoutToken" style="display:none">
+      <div class="error-box">
+        <h1 style="font-size:20px;">Link inválido ou incompleto</h1>
+        <p style="margin-bottom:0;">Esse link de ativação não tem o código da sua loja. Confira se copiou o link completo do e-mail, ou fale com a gente em <a href="mailto:contato@geekme.app">contato@geekme.app</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 GeekMe. Todos os direitos reservados.</p>
+    <p><a href="../">Voltar para geekme.app</a></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var token = params.get("token");
+
+    if (!token) {
+      document.getElementById("withoutToken").style.display = "block";
+      return;
+    }
+
+    var deepLink = "geekme://activate-store?token=" + encodeURIComponent(token);
+    document.getElementById("openAppBtn").setAttribute("href", deepLink);
+    document.getElementById("withToken").style.display = "block";
+
+    // Tentativa automática — funciona na maioria dos navegadores Android.
+    // iOS costuma só permitir esse redirecionamento a partir de um toque,
+    // por isso o botão acima continua sendo o caminho garantido.
+    window.location.href = deepLink;
+  })();
+</script>
+
+</body>
+</html>
